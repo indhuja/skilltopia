@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "skilltopia",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  // drop-trailing-slash: coduo.co (Vercel) strips trailing slashes, so the
+  // default auto-trailing-slash (adds one) loops /skilltopia <-> /skilltopia/.
+  "assets": { "directory": "./dist", "binding": "ASSETS", "html_handling": "drop-trailing-slash" }
+}

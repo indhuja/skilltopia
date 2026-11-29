@@ -1,0 +1,36 @@
+---
+/**
+ * The footer's "a coduo.co app" line and sibling-app cards, harvested from
+ * Mico's landing (9448c3c). `AlsoTryBadge` flies into the first card via
+ * `data-sibling`.
+ */
+import { siblings } from "@/lib/coduo-apps"
+import { basePath as base } from "@/lib/site"
+---
+
+<div class="siblings">
+  <span>a <a href="https://coduo.co" target="_blank" rel="noopener noreferrer">coduo.co</a> app</span>
+  <div class="cards">
+    {siblings.map((app) => (
+      <a class="sibling" href={app.href} target="_blank" rel="noopener noreferrer" data-sibling={app.id}>
+        <img src={`${base}/${app.icon}`} alt="" width="40" height="40" />
+        <span><b>{app.label}</b><small>{app.blurb}</small></span>
+      </a>
+    ))}
+  </div>
+</div>
+
+<style>
+  .siblings { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .cards { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sibling {
+    display: flex; align-items: center; gap: 8px; padding: 12px; border-radius: 16px;
+    background: rgb(255 255 255 / .04); transition: background-color .16s ease, transform .16s ease;
+  }
+  .sibling:hover { background: rgb(255 255 255 / .07); }
+  .sibling:active { transform: scale(.98); }
+  img { width: 40px; height: 40px; border-radius: 12px; flex: none; }
+  .sibling span { display: flex; flex-direction: column; gap: 2px; min-width: 0; white-space: nowrap; }
+  b { font-weight: 400; color: #f4f4f1; }
+  small { font-size: 11px; color: #a1a1a1; }
+</style>

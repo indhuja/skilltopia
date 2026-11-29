@@ -1,0 +1,71 @@
+---
+/**
+ * `/skilltopia/privacy`. Says what the browser PostHog client sends
+ * (src/lib/posthog-client.ts) and nothing else; a change to that client
+ * changes this page in the same PR. Text awaits the owner's approval.
+ */
+import LegalLayout from "@/layouts/LegalLayout.astro"
+
+const CONTACT = "hello@coduo.co"
+---
+
+<LegalLayout title="Privacy Policy" updated="29 November 2026" page="/privacy">
+  <p>
+    This website is made by Coduo Studio, LLC, a Delaware limited liability company ("we", "us"). It describes Skilltopia, a free,
+    open source app for finding and installing agent skills. This policy says what the website collects and where it goes.
+  </p>
+
+  <h2>The short version</h2>
+  <ul>
+    <li>The website counts visits and browser errors with PostHog.</li>
+    <li>It sets no cookies and stores nothing in your browser.</li>
+    <li>It has no sign-in and no forms, so it collects no names or email addresses.</li>
+    <li>We never sell data.</li>
+  </ul>
+
+  <h2>Website analytics and error reports (PostHog)</h2>
+  <p>
+    When you open a page, PostHog receives the page address (without the part after "?" or "#"), the site that sent you,
+    your browser, operating system, screen size and language, page-speed measurements, and errors that happen in your
+    browser. PostHog does not record your session or your clicks, drops your IP address and does not look up your location.
+    Email addresses and keys are removed from error text before it is sent. The data goes to PostHog through a proxy on
+    our own domain, p.coduo.co, so ad blockers that block posthog.com do not stop it.
+  </p>
+
+  <h2>Hosting</h2>
+  <p>This website runs on Cloudflare. Cloudflare sees each request, including your IP address, as any web host does.</p>
+
+  <h2>Cookies</h2>
+  <p>We set no cookies. There is nothing to opt out of.</p>
+
+  <h2>Why we use this data</h2>
+  <p>
+    We use it to see which pages people read and to fix errors. Where the GDPR applies, our legal basis is our legitimate
+    interest in keeping the website working. We do not use it for advertising or to train AI models.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    You can ask us for a copy of your personal data, to correct it or to delete it. Depending on where you live, laws such
+    as the GDPR, the UK GDPR and California's CCPA give you these rights, and you can complain to your data protection
+    authority. Email <a href={`mailto:${CONTACT}`}>{CONTACT}</a> and we will reply within 30 days.
+  </p>
+
+  <h2>Where data is processed</h2>
+  <p>
+    We and our processors (Cloudflare and PostHog) may process data in the United States and other countries. Where the law
+    requires it, transfers rely on the processors' standard contractual clauses or equivalent safeguards.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    This website is not for children under 13, or under the age of digital consent where they live. If you believe a child
+    has given us personal data, email us and we will delete it.
+  </p>
+
+  <h2>Changes</h2>
+  <p>We will update this page when what the website collects or who processes it changes, and change the date at the top.</p>
+
+  <h2>Contact</h2>
+  <p>Coduo Studio, LLC. Privacy questions and requests: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
+</LegalLayout>

@@ -1,0 +1,10 @@
+---
+interface Props {
+  class?: string
+  speed?: "normal" | "fast" | "faster"
+}
+const { class: className, speed = "normal" } = Astro.props
+const animation = { normal: "animate-fade-in-up", fast: "animate-fade-in-sooner", faster: "animate-fade-in-soonest" }[speed]
+---
+
+<section class:list={["relative opacity-0", animation, className]}><slot /></section>

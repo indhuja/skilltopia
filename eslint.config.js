@@ -104,6 +104,7 @@ export default tseslint.config(
   {
     ignores: [
       'dist/**',
+      'web/**', // Astro Worker for the marketing site; has its own toolchain
       'node_modules/**',
       'src-tauri/target/**',
       'src-tauri/gen/**',

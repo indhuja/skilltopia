@@ -1,0 +1,56 @@
+---
+/**
+ * Astro kit: the head tags Next renders from a route's `Metadata`. Every
+ * public page passes its own (`pageMetadata`, `articleMetadata`,
+ * `resourcesMetadata`), laid over `siteMetadata()`; JSON-LD nodes go in
+ * `jsonLd`. URLs come absolute from the kit (`absoluteUrl` over SITE_URL),
+ * except the `alternates.types` paths, made absolute here.
+ */
+import { jsonLdHtml } from "@/lib/seo/json-ld"
+import { type Metadata, siteMetadata } from "@/lib/seo/metadata"
+import { absoluteUrl } from "@/lib/seo/routes"
+
+interface Props {
+  metadata: Metadata
+  jsonLd?: unknown[]
+}
+const { metadata, jsonLd = [] } = Astro.props
+const site = siteMetadata()
+const og = { ...site.openGraph, ...metadata.openGraph }
+const twitter = { ...site.twitter, ...metadata.twitter }
+const abs = (url: string) => (/^https?:\/\//.test(url) ? url : absoluteUrl(url))
+const alternates = Object.entries(metadata.alternates?.types ?? {}).flatMap(([type, value]) =>
+  typeof value === "string" ? [{ type, href: abs(value), title: undefined }] : value.map((v) => ({ type, href: abs(v.url), title: v.title })),
+)
+const noindex = metadata.robots?.index === false
+---
+
+<title>{metadata.title ?? site.title}</title>
+<meta name="description" content={metadata.description ?? site.description} />
+{noindex && <meta name="robots" content="noindex" />}
+{metadata.alternates?.canonical && <link rel="canonical" href={metadata.alternates.canonical} />}
+{alternates.map((a) => <link rel="alternate" type={a.type} href={a.href} title={a.title} />)}
+<meta property="og:site_name" content={og.siteName} />
+<meta property="og:type" content={og.type} />
+{og.url && <meta property="og:url" content={og.url} />}
+<meta property="og:title" content={og.title ?? metadata.title} />
+<meta property="og:description" content={og.description ?? metadata.description} />
+{og.publishedTime && <meta property="article:published_time" content={og.publishedTime} />}
+{og.modifiedTime && <meta property="article:modified_time" content={og.modifiedTime} />}
+{og.authors?.map((author) => <meta property="article:author" content={author} />)}
+{og.tags?.map((tag) => <meta property="article:tag" content={tag} />)}
+{
+  og.images?.map((image) => (
+    <>
+      <meta property="og:image" content={abs(image.url)} />
+      {image.width && <meta property="og:image:width" content={String(image.width)} />}
+      {image.height && <meta property="og:image:height" content={String(image.height)} />}
+      {image.alt && <meta property="og:image:alt" content={image.alt} />}
+    </>
+  ))
+}
+<meta name="twitter:card" content={twitter.card} />
+<meta name="twitter:title" content={twitter.title ?? metadata.title} />
+<meta name="twitter:description" content={twitter.description ?? metadata.description} />
+{twitter.images?.map((image) => <meta name="twitter:image" content={abs(image)} />)}
+{jsonLd.map((data) => <script type="application/ld+json" set:html={jsonLdHtml(data)} />)}

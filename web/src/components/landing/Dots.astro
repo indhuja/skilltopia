@@ -1,0 +1,10 @@
+---
+import { basePath as base } from "@/lib/site"
+
+interface Props {
+  class?: string
+}
+const { class: className } = Astro.props
+---
+
+<div aria-hidden="true" class:list={["pointer-events-none absolute overflow-clip bg-no-repeat", className]} style={`background-image:url(${base}/design/dots.png)`}></div>

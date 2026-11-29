@@ -1,0 +1,36 @@
+---
+import AnimateIn from "@/components/landing/AnimateIn.astro"
+import CtaGroup from "@/components/landing/CtaGroup.astro"
+import Display from "@/components/landing/Display.astro"
+import Dots from "@/components/landing/Dots.astro"
+import Lede from "@/components/landing/Lede.astro"
+import { RELEASES_URL, REPO_URL } from "@/lib/links"
+import { basePath as base } from "@/lib/site"
+---
+
+<section class="relative flex w-full flex-col items-center self-stretch">
+  <Dots class="inset-x-0 bottom-0 h-[clamp(180px,30vw,326px)] w-full max-w-none bg-cover bg-center" />
+
+  <AnimateIn speed="fast" class="z-50 mx-auto flex w-full max-w-7xl shrink-0 flex-col lg:px-16 md:px-16 px-6 pt-16 pb-8">
+    <div class="flex flex-col items-center justify-center md:flex-row md:items-end md:justify-between gap-6">
+      <div class="flex flex-col md:items-start md:justify-start items-center justify-center gap-12">
+        <div class="flex flex-col items-center justify-center gap-1.5">
+          <img src={`${base}/logos/skilltopia-logo.png`} alt="Skilltopia" width="800" height="800" fetchpriority="high" class="m-1 h-auto w-38 max-w-full shrink-0 opacity-95" />
+          <p class="text-muted/80 text-sm tracking-[0.4em] font-medium uppercase">Skilltopia</p>
+        </div>
+        <div class="flex flex-col md:items-start items-center text-center md:text-start max-w-3xl gap-4">
+          <Display>Explore, install &amp; manage skills</Display>
+          <Lede>Find skills from across the open catalog and install them into Claude Code, Codex, Cursor, Copilot, and 70+ other agents — per provider or per project.</Lede>
+        </div>
+      </div>
+
+      <CtaGroup primaryLabel="Download" primaryHref={RELEASES_URL} secondaryLabel="View on GitHub" secondaryHref={REPO_URL} note="MIT-licensed · Free forever" />
+    </div>
+  </AnimateIn>
+
+  <AnimateIn speed="faster" class="z-10 w-[min(100%,1480px)] shrink-0">
+    <div class="hero-screen-stage">
+      <img src={`${base}/design/app-shot.png`} alt="The Skilltopia Explore tab, showing the skill catalog with Install buttons and a provider sidebar" width="2078" height="1238" loading="eager" class="hero-screen-image sm:aspect-1039/620 aspect-420/600 h-auto w-full object-cover object-left sm:object-top" />
+    </div>
+  </AnimateIn>
+</section>

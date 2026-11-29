@@ -1,0 +1,46 @@
+---
+/**
+ * Astro kit: the `/resources` hub (product-owned `app/resources/page.tsx` in
+ * Gitsu). Links every collection and every post, so no content page is an
+ * orphan.
+ */
+import EntryList from "@/components/seo/EntryList.astro"
+import SiteLayout from "@/layouts/SiteLayout.astro"
+import { getArticles } from "@/lib/articles"
+import { COLLECTIONS, getCollection } from "@/lib/content"
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld"
+import { resourcesMetadata } from "@/lib/seo/resources"
+import { BASE_PATH, getPage } from "@/lib/seo/routes"
+
+export const prerender = true
+
+const hub = getPage("/resources")
+const posts = getArticles()
+---
+
+<SiteLayout metadata={resourcesMetadata()} jsonLd={[breadcrumbJsonLd("/resources")]}>
+  <main class="mx-auto flex w-full max-w-4xl flex-col gap-12 px-6 py-16">
+    <div class="flex flex-col gap-4">
+      <h1 class="text-4xl font-medium tracking-tight">{hub.name}</h1>
+      <p class="max-w-2xl text-muted-foreground">{hub.description}</p>
+    </div>
+    {
+      COLLECTIONS.map((collection) => (
+        <section class="flex flex-col gap-4" aria-label={collection.name}>
+          <h2 class="text-2xl font-medium tracking-tight">
+            <a href={`${BASE_PATH}${collection.path}`}>{collection.name}</a>
+          </h2>
+          <EntryList entries={getCollection(collection.kind)} name={collection.name} />
+        </section>
+      ))
+    }
+    {
+      posts.length > 0 && (
+        <section class="flex flex-col gap-4" aria-label="Posts">
+          <h2 class="text-2xl font-medium tracking-tight">Posts</h2>
+          <EntryList entries={posts} name="Posts" />
+        </section>
+      )
+    }
+  </main>
+</SiteLayout>

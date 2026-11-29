@@ -1,0 +1,6 @@
+# pnpm 11 blocks a dependency's install scripts until they are named here.
+allowBuilds:
+  core-js: false
+  esbuild: true
+  sharp: true
+  workerd: true

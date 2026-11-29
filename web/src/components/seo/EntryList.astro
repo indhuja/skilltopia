@@ -1,0 +1,23 @@
+---
+/** Astro kit: a grid of `ArticleCard`s, or an empty line until one lands. */
+import { ArticleCard } from "@/components/seo/article-card"
+import type { Entry } from "@/lib/content"
+
+interface Props {
+  entries: Entry[]
+  name: string
+}
+const { entries, name } = Astro.props
+---
+
+{
+  entries.length > 0 ? (
+    <div class="grid items-stretch gap-5 md:grid-cols-2">
+      {entries.map((entry, index) => (
+        <ArticleCard article={entry} index={index} />
+      ))}
+    </div>
+  ) : (
+    <p class="text-muted-foreground">No {name.toLowerCase()} published yet.</p>
+  )
+}

@@ -1,0 +1,62 @@
+---
+import Display from "@/components/landing/Display.astro"
+import DisplaySm from "@/components/landing/DisplaySm.astro"
+import Dots from "@/components/landing/Dots.astro"
+import Lede from "@/components/landing/Lede.astro"
+import { basePath as base } from "@/lib/site"
+
+const HEADING = {
+  title: "One place for all your agent skills",
+  description:
+    "Skilltopia treats skills like what they are — packages. Browse a live catalog, read what a skill actually does before you trust it, and install it into any agent on your machine with one click.",
+}
+
+const FEATURES = [
+  {
+    image: "00.png",
+    title: "Discover from a live catalog",
+    description:
+      "Search thousands of skills from skills.sh and a few other sources. Sort by Trending, Hot, or Top. The catalog refreshes itself daily.",
+  },
+  {
+    image: "01.png",
+    title: "Quick & easy skill installations",
+    description:
+      "Install a skill universally or to specific provider. All in just a few clicks. No terminals to install skills anymore. Uninstalling a skill is also 2 clicks away.",
+  },
+  {
+    image: "02.png",
+    title: "Cross-agent synchronization",
+    description:
+      "Starting a new agent? Send skills you've already installed to it in a few clicks. Agents share one copy on disk, so an update reaches all of them at once.",
+  },
+  {
+    image: "03.png",
+    title: "Installed skills per project",
+    description:
+      "Starting a new project? Install just the skills it needs into the repo itself. They travel with the project, stay out of your global set, and commit like any other file.",
+  },
+]
+---
+
+<section class="relative flex flex-col items-center gap-6 self-stretch p-[clamp(4vw,0vw,80px)] py-20 lg:py-24">
+  <div class="flex w-full flex-col items-center gap-6 px-2 py-10 text-center">
+    <Display>{HEADING.title}</Display>
+    <Lede class="w-full">{HEADING.description}</Lede>
+  </div>
+
+  <div class="grid w-full grid-cols-1 gap-6 md:max-w-4xl lg:max-w-5xl lg:grid-cols-2">
+    {
+      FEATURES.map(({ image, title, description }) => (
+        <div class="group border-hairline flex min-w-0 flex-col overflow-clip rounded-[40px] border isolate">
+          <img src={`${base}/design/${image}`} alt="" width="1000" height="1000" loading="lazy" sizes="(min-width: 1024px) 640px, (min-width: 768px) 896px, 100vw" class="bg-media opacity-90 group-hover:brightness-150 group-hover:opacity-100 transition-opacity aspect-square h-auto w-full object-cover" />
+          <div class="bg-caption text-balance relative flex min-h-55 shrink-0 flex-col gap-8 md:px-16 px-6 pb-20 pt-12 text-center">
+            <Dots class="-bottom-24 left-1/2 h-60 w-224 max-w-full -translate-x-1/2 sm:bg-length:200% bg-length:250% sm:bg-[position:100%_0%] lg:bg-position:[100%_50%] bg-[position:100%_0%]" />
+            <DisplaySm>{title}</DisplaySm>
+            <Lede class="relative">{description}</Lede>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
