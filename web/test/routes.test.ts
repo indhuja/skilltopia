@@ -95,6 +95,16 @@ describe("crawlers", () => {
   })
 })
 
+describe("worker layout", () => {
+  it("serves rss.xml with the _headers content type", async () => {
+    expect((await get("/skilltopia/rss.xml")).headers.get("content-type")).toBe("application/rss+xml; charset=utf-8")
+  })
+
+  it.each(["/wrangler.json", "/skilltopia/wrangler.json"])("%s is 404", async (path) => {
+    expect((await get(path)).status).toBe(404)
+  })
+})
+
 describe("removed routes", () => {
   it.each(["signin", "account", "checkout", "download", "terms", "licenses", "api/entitlement", "appcast.xml"])("/skilltopia/%s is 404", async (path) => {
     expect((await get(`/skilltopia/${path}`)).status).toBe(404)
