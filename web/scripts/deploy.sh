@@ -14,4 +14,4 @@ export NEXT_PUBLIC_POSTHOG_KEY
 [ "$ENV" = dev ] && export SITE_URL=${SITE_URL:-https://skilltopia.hello8073.workers.dev}
 pnpm build
 grep -rqF "$NEXT_PUBLIC_POSTHOG_KEY" dist/client/skilltopia/_astro || { echo "built bundle has no PostHog key"; exit 1; }
-pnpm wrangler deploy --config wrangler.jsonc
+pnpm wrangler deploy
