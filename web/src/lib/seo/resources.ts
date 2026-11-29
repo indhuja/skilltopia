@@ -1,12 +1,8 @@
 import type { Metadata } from './metadata'
 
-import {
-  COLLECTIONS,
-  type Entry,
-} from '../content'
+import type { Entry } from '../content'
 import { buildMetadata, pageMetadata } from './metadata'
 import { absoluteUrl, getPage, SITE_NAME } from './routes'
-import { SHARE_IMAGE } from './share-image'
 
 /*
  * SEO for the resources hub and every content entry under it (#843, #846):
@@ -92,18 +88,11 @@ export function articleMetadata(article: Entry): Metadata {
   const canonical = articleCanonical(article)
   const base = buildMetadata({
     path: articlePath(article),
-    title: `${article.title} — ${article.kind === 'blog' ? 'Skilltopia blog' : SITE_NAME}`,
+    title: `${article.title} — Skilltopia blog`,
     description: article.description,
     type: 'article',
   })
-  // A single page (#852) may have no `opengraph-image` route, and a page's
-  // own `openGraph` replaces the layout's, so it names the site image; a route
-  // file still wins (file-based metadata outranks this object).
-  const image = article.image
-    ? articleImageUrl(article)
-    : article.kind === 'pages'
-      ? absoluteUrl(SHARE_IMAGE.path)
-      : articleImageUrl(article)
+  const image = articleImageUrl(article)
 
   return {
     title: base.title,
@@ -150,19 +139,15 @@ function rfc822(isoDate: string): string {
   return new Date(`${isoDate}T00:00:00Z`).toUTCString()
 }
 
-/** The kinds the RSS feed carries: posts and guides (#846). */
-export const RSS_KINDS: readonly Entry['kind'][] = ['blog', 'guides']
-
 /**
- * RSS 2.0 for the published posts and guides, newest first. Tags become
+ * RSS 2.0 for the published posts, newest first. Tags become
  * `<category>` elements; they never get pages of their own.
  */
 export function buildRss(entries: readonly Entry[]): string {
   const hub = getPage('/resources')
   const element = (name: string, value: string) =>
     `<${name}>${escapeXml(value)}</${name}>`
-  const articles = entries
-    .filter(entry => RSS_KINDS.includes(entry.kind))
+  const articles = [...entries]
     .sort(
       (left, right) =>
         right.date.localeCompare(left.date) ||
@@ -230,9 +215,6 @@ export function resourcesMarkdown(entries: readonly Entry[]): string {
     '',
     `> ${hub.description}`,
     '',
-    ...COLLECTIONS.flatMap(collection =>
-      section(collection.name, collection.kind)
-    ),
     ...section('Posts', 'blog'),
   ].join('\n')
 }

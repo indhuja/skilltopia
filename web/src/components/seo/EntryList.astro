@@ -12,7 +12,7 @@ const { entries, name } = Astro.props
 
 {
   entries.length > 0 ? (
-    <div class="grid items-stretch gap-5 md:grid-cols-2">
+    <div class="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
       {entries.map((entry, index) => (
         <ArticleCard article={entry} index={index} />
       ))}

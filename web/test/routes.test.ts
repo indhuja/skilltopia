@@ -36,6 +36,14 @@ describe("landing", () => {
     expect(html).toContain("Still copying folders around?")
   })
 
+  it("keeps the old site's title and meta description", async () => {
+    const html = await text("/skilltopia")
+    expect(html).toContain("<title>Skilltopia - Skills Manager</title>")
+    expect(html).toContain(
+      '<meta name="description" content="Skilltopia finds skills from across the open catalog and installs them into Claude Code, Codex, Cursor, Copilot, and 70+ other agents — per provider or per project.">'
+    )
+  })
+
   it("links Journal, Download and GitHub to the old site's targets", async () => {
     const html = await text("/skilltopia")
     expect(html).toContain('href="/skilltopia/blog"')

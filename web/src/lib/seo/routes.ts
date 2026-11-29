@@ -13,7 +13,7 @@ export const SITE_NAME = 'Skilltopia'
 
 /** The one-line answer to "what is Skilltopia", reused by `llms.txt` and JSON-LD. */
 export const SITE_SUMMARY =
-  'Skilltopia finds skills from the open catalog and installs them into Claude Code, Codex, Cursor, Copilot and 70+ other agents, per provider or per project.'
+  'Skilltopia finds skills from across the open catalog and installs them into Claude Code, Codex, Cursor, Copilot, and 70+ other agents — per provider or per project.'
 
 export type PagePath = '/' | '/blog' | '/resources' | '/privacy'
 
@@ -47,7 +47,7 @@ export interface PublicPage {
 }
 
 export const PAGES: readonly PublicPage[] = [
-  page('/', 'Skilltopia: explore, install & manage agent skills', 'Skilltopia finds skills from the open catalog and installs them into Claude Code, Codex, Cursor, Copilot and 70+ other agents, per provider or per project.', 'Home', null),
+  page('/', 'Skilltopia - Skills Manager', SITE_SUMMARY, 'Home', null),
   page('/blog', 'Journal — Skilltopia', 'Practical notes on finding, trusting, and managing skills across AI coding agents.', 'Journal', '/'),
   page('/resources', 'Skilltopia resources: posts and notes', 'Every Skilltopia post and note in one place, from project-scoped skills to reading a skill before you trust it.', 'Resources', '/'),
   page('/privacy', 'Privacy Policy — Skilltopia', 'What this website collects with PostHog analytics, why, and how to opt out.', 'Privacy Policy', '/'),

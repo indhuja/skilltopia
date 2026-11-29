@@ -26,7 +26,6 @@ const SKIP_REPO_PATHS = process.argv.includes('--skip-repo-paths')
 let entries
 try {
   entries = getAllEntries({
-    root: path.join(ROOT, 'content'),
     articles: path.join(ROOT, 'articles'),
   })
 } catch (error) {

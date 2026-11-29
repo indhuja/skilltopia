@@ -1,14 +1,12 @@
 ---
-/** Astro kit: `/<collection>/<slug>` and `/blog/<slug>`, every published entry. */
+/** `/blog/<slug>`, every published post. */
 import EntryArticle from "@/components/seo/EntryArticle.astro"
 import { type Entry, getAllEntries } from "@/lib/content"
 
 export const prerender = true
 
 export function getStaticPaths() {
-  return getAllEntries()
-    .filter((entry) => entry.kind !== "pages")
-    .map((entry) => ({ params: { kind: entry.kind, slug: entry.slug }, props: { entry } }))
+  return getAllEntries().map((entry) => ({ params: { kind: entry.kind, slug: entry.slug }, props: { entry } }))
 }
 
 const { entry } = Astro.props as { entry: Entry }

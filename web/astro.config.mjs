@@ -19,7 +19,6 @@ export default defineConfig({
   integrations: [react()],
   // No Astro sessions: without this the adapter adds a SESSION KV binding that deploy would provision.
   session: false,
-  // The browser PostHog key, inlined at build time under Shareling's name.
   vite: {
     plugins: [tailwindcss()],
     // In dev the workerd `ssr` environment pre-bundles every route's deps,
@@ -27,6 +26,7 @@ export default defineConfig({
     // .node binary (UNLOADABLE_DEPENDENCY, dev server never starts). The
     // adapter forwards this exclude into its server environments.
     optimizeDeps: { exclude: ["@resvg/resvg-js"] },
+    // The browser PostHog key, inlined at build time; empty when unset.
     define: { "import.meta.env.NEXT_PUBLIC_POSTHOG_KEY": JSON.stringify(/** @type {any} */ (globalThis).process.env.NEXT_PUBLIC_POSTHOG_KEY ?? "") },
   },
 });

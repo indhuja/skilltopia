@@ -1,5 +1,5 @@
 import type { Entry } from '../content.ts'
-import { COLLECTIONS } from '../content.ts'
+import { RELEASES_URL } from '../links.ts'
 import { markdownPath, PAGE_TWINS } from './markdown-negotiation.ts'
 import {
   absoluteUrl,
@@ -66,7 +66,7 @@ const AGENT_PAGES: readonly string[] = []
 const md = (path: string) => absoluteUrl(markdownPath(path))
 
 /**
- * When an agent should reach for Gitsu, how to reach it, and what it does not
+ * When an agent should reach for Skilltopia, how to reach it, and what it does not
  * do (#954, shaped after resend.com/llms.txt). Every claim traces to a repo
  * file or a content page; the PR that added it lists claim → source.
  */
@@ -75,7 +75,7 @@ const WHEN_TO_USE = [
   '',
   'Skilltopia finds skills from the open catalog and installs them into Claude Code, Codex, Cursor, Copilot and 70+ other agents, per provider or per project. It is free and open source.',
   '',
-  'How to get Skilltopia: download it from https://github.com/sahildave/skilltopia/releases.',
+  `How to get Skilltopia: download it from ${RELEASES_URL}.`,
   '',
 ]
 
@@ -83,8 +83,7 @@ type LlmsLink = { title: string; url: string; summary: string }
 type LlmsSection = { name: string; links: LlmsLink[]; entries: Entry[] }
 
 /**
- * The page sections of `llms.txt`, in order: registry and single pages, each
- * collection, the blog. `entries` is the content each section carries, which
+ * The page sections of `llms.txt`, in order: registry pages, the blog. `entries` is the content each section carries, which
  * `llms-full.txt` concatenates in the same order.
  */
 function pageSections(
@@ -94,15 +93,12 @@ function pageSections(
   const twins = new Set(Object.keys(PAGE_TWINS))
   const pageUrl = (path: string) =>
     twins.has(path) ? md(path) : absoluteUrl(path)
-  const ofKind = (kind: Entry['kind']) =>
-    entries.filter(entry => entry.kind === kind)
   const entryLink = (entry: Entry) => ({
     title: entry.title,
     url: md(entry.path),
     summary: entry.description,
   })
   const listed = pages.filter(page => page.inLlms)
-  const singles = ofKind('pages')
 
   return [
     {
@@ -115,19 +111,13 @@ function pageSections(
             url: pageUrl(page.path),
             summary: page.description,
           })),
-        ...singles.map(entryLink),
       ],
-      entries: singles,
+      entries: [],
     },
-    ...COLLECTIONS.map(collection => ({
-      name: collection.name,
-      links: ofKind(collection.kind).map(entryLink),
-      entries: ofKind(collection.kind),
-    })),
     {
       name: 'Blog',
-      links: ofKind('blog').map(entryLink),
-      entries: ofKind('blog'),
+      links: entries.map(entryLink),
+      entries: [...entries],
     },
     {
       name: 'Optional',
@@ -148,9 +138,8 @@ const linkLine = ({ title, url, summary }: LlmsLink) =>
 
 /**
  * The `llms.txt` body: https://llmstxt.org — title, summary, when to use
- * Gitsu, how an agent reaches it, then link sections: the site's pages
- * (registry and single pages), each collection, the blog, and the pages an
- * agent may skip. Every link with a markdown copy points at it. A section
+ * Skilltopia, how an agent reaches it, then link sections: the site's pages
+ * (registry pages), the blog, and the pages an agent may skip. Every link with a markdown copy points at it. A section
  * with no entries is left out.
  */
 export function buildLlmsTxt(

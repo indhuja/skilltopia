@@ -1,5 +1,6 @@
 import type { Article, FaqItem } from '../articles'
 import type { Entry } from '../content'
+import { RELEASES_URL } from '../links'
 import { articleCanonical, articleImageUrl, articlePath } from './resources'
 import {
   absoluteUrl,
@@ -55,7 +56,7 @@ export function softwareApplicationJsonLd() {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
-      url: 'https://github.com/sahildave/skilltopia/releases',
+      url: RELEASES_URL,
     },
   }
 }
@@ -140,14 +141,9 @@ export function faqPageJsonLd(faq: readonly FaqItem[]) {
   }
 }
 
-/**
- * Home › Collection › the page (Home › Resources › the post for a post, Home ›
- * the page for a single page): the registry trail with the entry appended.
- */
+/** Home › Blog › the post: the registry trail with the entry appended. */
 export function articleBreadcrumbJsonLd(article: Entry) {
-  const trail = breadcrumbJsonLd(
-    article.kind === 'blog' ? '/blog' : '/'
-  )
+  const trail = breadcrumbJsonLd('/blog')
   return {
     ...trail,
     itemListElement: [

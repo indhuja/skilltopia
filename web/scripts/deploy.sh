@@ -10,7 +10,7 @@ I=(--domain https://eu.infisical.com --projectId 98b67832-dfaa-4123-a9bf-784263d
 NEXT_PUBLIC_POSTHOG_KEY=$(infisical secrets get NEXT_PUBLIC_POSTHOG_KEY --path /products/skilltopia "${I[@]}" | tr -d '\n')
 [ -n "$NEXT_PUBLIC_POSTHOG_KEY" ] || { echo "EMPTY NEXT_PUBLIC_POSTHOG_KEY in /products/skilltopia"; exit 1; }
 export NEXT_PUBLIC_POSTHOG_KEY
-# A dev build points every absolute URL at workers.dev (astro.config.mjs `site`); prod stays www.
+# A dev build sets astro.config.mjs `site` to workers.dev; canonicals and the sitemap stay www (routes.ts SITE_URL).
 [ "$ENV" = dev ] && export SITE_URL=${SITE_URL:-https://skilltopia.hello8073.workers.dev}
 pnpm build
 grep -rqF "$NEXT_PUBLIC_POSTHOG_KEY" dist/client/skilltopia/_astro || { echo "built bundle has no PostHog key"; exit 1; }

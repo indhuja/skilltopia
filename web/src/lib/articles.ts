@@ -9,24 +9,15 @@ export type ArticleHeading = {
   text: string
 }
 
-/** Where an entry lives: the blog, a collection, or a single page. */
-export type EntryKind =
-  | 'blog'
-  | 'compare'
-  | 'features'
-  | 'guides'
-  | 'docs'
-  | 'pages'
+/** Where an entry lives. Skilltopia has only the blog. */
+export type EntryKind = 'blog'
 
 export type FaqItem = { q: string; a: string }
 
-/**
- * One markdown file from `articles/` or `content/<collection>/`. Collections
- * (#846) share the blog's loader, so every field below exists on every kind.
- */
+/** One markdown file from `articles/`. */
 export type Article = {
   kind: EntryKind
-  /** Site path: `/blog/<slug>`, `/<collection>/<slug>`, or `/<slug>` for a single page. */
+  /** Site path: `/blog/<slug>`. */
   path: string
   /** The source file relative to `landing/`, the name every error reports. */
   file: string
@@ -242,7 +233,6 @@ function formatDate(isoDate: string) {
 }
 
 function entryPath(kind: EntryKind, slug: string) {
-  if (kind === 'pages') return `/${slug}`
   return `/${kind}/${slug}`
 }
 
@@ -341,9 +331,7 @@ export function parseArticle(
   fallbackDate: Date,
   {
     kind = 'blog',
-    file = kind === 'blog'
-      ? `articles/${slug}.md`
-      : `content/${kind}/${slug}.md`,
+    file = `articles/${slug}.md`,
   }: { kind?: EntryKind; file?: string } = {}
 ): Article {
   const { fields, body } = parseFrontmatter(source, file)
@@ -387,15 +375,14 @@ function readArticle(
     fs.statSync(filePath).mtime,
     {
       kind,
-      file: `${kind === 'blog' ? 'articles' : `content/${kind}`}/${filename}`,
+      file: `articles/${filename}`,
     }
   )
 }
 
 /**
  * Every published entry in one directory, newest first. Drafts never leave
- * this module. The blog's `articles/` and each `content/<collection>/` read
- * through here.
+ * this module.
  */
 export function readEntries(directory: string, kind: EntryKind): Article[] {
   if (!fs.existsSync(directory)) {

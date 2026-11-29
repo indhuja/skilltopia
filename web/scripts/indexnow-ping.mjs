@@ -51,7 +51,6 @@ const urlList = (
     : buildSitemap(
         PAGES,
         getAllEntries({
-          root: path.join(ROOT, 'content'),
           articles: path.join(ROOT, 'articles'),
         })
       ).map(entry => entry.url)

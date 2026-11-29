@@ -44,7 +44,8 @@ describe('route registry', () => {
       expect(page.title.length, page.path).toBeGreaterThanOrEqual(10)
       expect(page.title.length, page.path).toBeLessThanOrEqual(60)
       expect(page.description.length, page.path).toBeGreaterThanOrEqual(70)
-      expect(page.description.length, page.path).toBeLessThanOrEqual(160)
+      // Home keeps the old site's 164-character description verbatim (#86).
+      if (page.path !== '/') expect(page.description.length, page.path).toBeLessThanOrEqual(160)
     }
     expect(new Set(PAGES.map(page => page.title)).size).toBe(PAGES.length)
     expect(new Set(PAGES.map(page => page.description)).size).toBe(PAGES.length)

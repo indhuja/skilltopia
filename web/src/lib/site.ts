@@ -23,10 +23,3 @@ export function sitePath(pathname: string): string | null {
   if (!pathname.startsWith(`${basePath}/`)) return null
   return pathname.slice(basePath.length).replace(/(.)\/+$/, "$1")
 }
-
-/**
- * The Supabase auth cookie path. Every coduo.co product shares one origin and
- * one Supabase project, so they share one cookie name; the path is what keeps
- * signing out of one product from signing you out of another.
- */
-export const authCookiePath = basePath || "/"

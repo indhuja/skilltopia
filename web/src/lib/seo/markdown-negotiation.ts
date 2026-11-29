@@ -1,8 +1,6 @@
 /*
- * Content negotiation for the markdown twins: the blog's (#843), then every
- * collection entry and single page (#846). Coding agents send
- * `Accept: text/markdown`; browsers put `text/html` first. `landing/proxy.ts`
- * calls these, and they stay here so the root vitest run can reach them.
+ * Content negotiation for the blog's markdown twins (#843). Coding agents send
+ * `Accept: text/markdown`; browsers put `text/html` first.
  */
 
 /** The `q` of the first Accept entry naming `type` exactly; 0 if absent. */
@@ -40,27 +38,21 @@ export function prefersMarkdown(accept: string | null): boolean {
 }
 
 /** Path prefixes whose unknown children are a 404, never a rendered shell. */
-const ENTRY_PREFIXES = /^\/(?:blog|compare|features|guides|docs)\/[^/]+$/
+const ENTRY_PREFIXES = /^\/blog\/[^/]+$/
 
 /** The app route that answers an entry's markdown twin. */
-export function twinRoute(entry: { kind: string; slug: string }): string {
-  return entry.kind === 'blog'
-    ? `/blog.md/${entry.slug}`
-    : `/content.md/${entry.kind}/${entry.slug}`
+export function twinRoute(entry: { slug: string }): string {
+  return `/blog.md/${entry.slug}`
 }
 
 /**
  * Registry pages with a markdown twin: home (#954: `llms.txt` as markdown, so
- * `/` answers `Accept: text/markdown`), the hub, and each collection index.
+ * `/` answers `Accept: text/markdown`) and the hub.
  * Home's public copy is `/index.md`; every other page's is `<page>.md`.
  */
 export const PAGE_TWINS: Readonly<Record<string, string>> = {
   '/': '/index.md',
   '/resources': '/resources.md',
-  '/guides': '/collection.md/guides',
-  '/compare': '/collection.md/compare',
-  '/features': '/collection.md/features',
-  '/docs': '/collection.md/docs',
 }
 
 /** The public URL path of a page's markdown copy: `/x` → `/x.md`, `/` → `/index.md`. */

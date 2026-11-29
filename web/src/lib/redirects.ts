@@ -3,8 +3,8 @@ import { PAGES } from './seo/routes.ts'
 
 /*
  * Redirects from content (#846). Every `redirectFrom` path in frontmatter
- * becomes one permanent redirect to its entry, collected here and handed to
- * `redirects()` in `next.config.ts`, so a content ticket never edits config.
+ * becomes one permanent redirect to its entry, collected here so a content
+ * ticket never edits config.
  */
 
 export interface ContentRedirect {

@@ -18,7 +18,6 @@ const REPO_ROOT = path.resolve(LANDING, '..')
 describe('content sources', () => {
   it('every repo-path source names a file that exists', () => {
     const entries = getAllEntries({
-      root: path.join(LANDING, 'content'),
       articles: path.join(LANDING, 'articles'),
     })
     const context = {

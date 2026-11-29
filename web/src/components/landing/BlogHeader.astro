@@ -17,12 +17,12 @@ const arrow = { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", strok
         </a>
       )
     }
-    <a href={`${base}/`} class="group flex items-center gap-3" aria-label="Skilltopia home">
+    <a href={base} class="group flex items-center gap-3" aria-label="Skilltopia home">
       <img src={`${base}/logos/skilltopia-logo.png`} alt="" aria-hidden="true" width="800" height="800" class="size-9 opacity-95 transition-opacity group-hover:opacity-100" />
       <span class="font-display text-xl text-ink">Skilltopia <span class="text-secondary">/ Blog</span></span>
     </a>
   </div>
-  <a href={article ? `${base}/blog` : `${base}/`} class="group inline-flex items-center gap-1.5 rounded-full border border-hairline/70 px-4 py-2 text-sm text-subtle transition-colors hover:border-card hover:text-ink">
+  <a href={article ? `${base}/blog` : base} class="group inline-flex items-center gap-1.5 rounded-full border border-hairline/70 px-4 py-2 text-sm text-subtle transition-colors hover:border-card hover:text-ink">
     {article ? "All articles" : "Go to Skilltopia"}
     <svg {...arrow} class="size-3.5"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
   </a>

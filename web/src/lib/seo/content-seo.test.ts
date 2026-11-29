@@ -10,7 +10,6 @@ import {
 } from './resources'
 import { buildLlmsTxt, buildSitemap } from './crawl'
 import {
-  articleBreadcrumbJsonLd,
   faqPageJsonLd,
   personJsonLd,
 } from './json-ld'
@@ -23,18 +22,12 @@ import {
 import { PAGES, SITE_URL } from './routes'
 
 function entry(overrides: Partial<Entry> = {}): Entry {
-  const kind = overrides.kind ?? 'docs'
   const slug = overrides.slug ?? 'getting-started'
   return {
-    kind,
+    kind: 'blog',
     slug,
-    path:
-      kind === 'pages'
-        ? `/${slug}`
-        : kind === 'blog'
-          ? `/blog/${slug}`
-          : `/${kind}/${slug}`,
-    file: `content/${kind}/${slug}.md`,
+    path: `/blog/${slug}`,
+    file: `articles/${slug}.md`,
     title: 'Getting started',
     description: 'How to sign in and add a project.',
     date: '2026-09-20',
@@ -99,61 +92,30 @@ describe('contentArticleJsonLd', () => {
   })
 })
 
-describe('articleBreadcrumbJsonLd for content', () => {
-  const trail = (page: Entry) =>
-    articleBreadcrumbJsonLd(page).itemListElement.map(item => [
-      item.name,
-      item.item,
-    ])
-
-  it('walks Home › Page for a single page', () => {
-    expect(
-      trail(entry({ kind: 'pages', slug: 'pricing', title: 'Pricing' }))
-    ).toEqual([
-      ['Home', SITE_URL],
-      ['Pricing', `${SITE_URL}/pricing`],
-    ])
-  })
-})
-
 describe('articleMetadata for content', () => {
   it('uses the page’s own canonical and markdown twin, with a Skilltopia title', () => {
     const metadata = articleMetadata(entry())
-    expect(metadata.title).toBe('Getting started — Skilltopia')
+    expect(metadata.title).toBe('Getting started — Skilltopia blog')
     expect(metadata.alternates).toMatchObject({
-      canonical: `${SITE_URL}/docs/getting-started`,
-      types: { 'text/markdown': '/docs/getting-started.md' },
+      canonical: `${SITE_URL}/blog/getting-started`,
+      types: { 'text/markdown': '/blog/getting-started.md' },
     })
     // Its own image route, named explicitly (11-path-hosted).
     expect(metadata.openGraph).toMatchObject({
-      images: [{ url: `${SITE_URL}/docs/getting-started/opengraph-image.png` }],
-    })
-  })
-
-  it('gives a single page the site image, since it may have no opengraph-image route', () => {
-    const metadata = articleMetadata(entry({ kind: 'pages', slug: 'pricing' }))
-    expect(metadata.openGraph).toMatchObject({
-      images: [{ url: `${SITE_URL}/opengraph-image.png` }],
+      images: [{ url: `${SITE_URL}/blog/getting-started/opengraph-image.png` }],
     })
   })
 })
 
-describe('crawl files with collections', () => {
-  const entries = [
-    entry({ kind: 'blog', slug: 'a-post', title: 'A post' }),
-    entry({ kind: 'guides', slug: 'triage', title: 'Triage' }),
-    entry(),
-    entry({ kind: 'pages', slug: 'pricing', title: 'Pricing' }),
-  ]
+describe('crawl files', () => {
+  const entries = [entry({ slug: 'a-post', title: 'A post' }), entry()]
 
   it('lists every entry in the sitemap, dated by its last update, and no twins', () => {
     const urls = buildSitemap(PAGES, entries).map(item => item.url)
     expect(urls).toEqual(
       expect.arrayContaining([
         `${SITE_URL}/blog/a-post`,
-        `${SITE_URL}/guides/triage`,
-        `${SITE_URL}/docs/getting-started`,
-        `${SITE_URL}/pricing`,
+        `${SITE_URL}/blog/getting-started`,
       ])
     )
     expect(urls.some(url => url.endsWith('.md'))).toBe(false)
@@ -161,19 +123,17 @@ describe('crawl files with collections', () => {
   })
 
   it('leaves the Blog section out when no post is published', () => {
-    expect(buildLlmsTxt(PAGES, [entry()])).not.toContain('## Blog')
+    expect(buildLlmsTxt(PAGES, [])).not.toContain('## Blog')
   })
 
-  it('carries posts and guides in RSS, newest first, with tags as categories', () => {
+  it('carries posts in RSS, newest first, with tags as categories', () => {
     const rss = buildRss([
-      entry({ kind: 'blog', slug: 'old', date: '2026-08-01' }),
-      entry({ kind: 'guides', slug: 'new', date: '2026-09-01', tags: ['triage'] }),
-      entry(),
+      entry({ slug: 'old', date: '2026-08-01' }),
+      entry({ slug: 'new', date: '2026-09-01', tags: ['triage'] }),
     ])
     expect(rss.match(/<item>/g)).toHaveLength(2)
-    expect(rss.indexOf('/guides/new')).toBeLessThan(rss.indexOf('/blog/old'))
+    expect(rss.indexOf('/blog/new')).toBeLessThan(rss.indexOf('/blog/old'))
     expect(rss).toContain('<category>triage</category>')
-    expect(rss).not.toContain('/docs/getting-started')
   })
 
   it('renders an empty feed when nothing is published', () => {
@@ -183,20 +143,14 @@ describe('crawl files with collections', () => {
 
 describe('markdown twins for content', () => {
   const twins = buildMarkdownTwins([
-    { kind: 'docs', slug: 'getting-started', path: '/docs/getting-started' },
-    { kind: 'pages', slug: 'pricing', path: '/pricing' },
+    { kind: 'blog', slug: 'getting-started', path: '/blog/getting-started' },
   ])
 
   it.each([
-    ['/docs/getting-started', { kind: 'twin', route: '/content.md/docs/getting-started', forced: false }],
-    ['/docs/getting-started.md', { kind: 'twin', route: '/content.md/docs/getting-started', forced: true }],
-    ['/pricing', { kind: 'twin', route: '/content.md/pages/pricing', forced: false }],
-    ['/pricing.md', { kind: 'twin', route: '/content.md/pages/pricing', forced: true }],
-    ['/docs/unpublished', { kind: 'not-found' }],
-    ['/guides/unpublished.md', { kind: 'not-found' }],
-    ['/docs', { kind: 'twin', route: '/collection.md/docs', forced: false }],
-    ['/docs.md', { kind: 'twin', route: '/collection.md/docs', forced: true }],
-    ['/docs/getting-started/opengraph-image.png', { kind: 'none' }],
+    ['/blog/getting-started.md', { kind: 'twin', route: '/blog.md/getting-started', forced: true }],
+    ['/blog/unpublished.md', { kind: 'not-found' }],
+    ['/guides/unpublished', { kind: 'none' }],
+    ['/docs', { kind: 'none' }],
     ['/parity', { kind: 'none' }],
     ['/', { kind: 'twin', route: '/index.md', forced: false }],
     ['/index.md', { kind: 'none' }],
@@ -206,12 +160,12 @@ describe('markdown twins for content', () => {
 
   it('answers with the HTML page as canonical and varies on Accept', () => {
     expect(canonicalLinkHeader(entry())).toBe(
-      `<${SITE_URL}/docs/getting-started>; rel="canonical"`
+      `<${SITE_URL}/blog/getting-started>; rel="canonical"`
     )
     expect(markdownTwinHeaders(entry())).toEqual({
       'Content-Type': 'text/markdown; charset=utf-8',
       Vary: 'Accept',
-      Link: `<${SITE_URL}/docs/getting-started>; rel="canonical"`,
+      Link: `<${SITE_URL}/blog/getting-started>; rel="canonical"`,
     })
   })
 
@@ -224,21 +178,7 @@ describe('markdown twins for content', () => {
 })
 
 describe('the agent layer (#954)', () => {
-  const entries = [
-    entry({ kind: 'blog', slug: 'a-post', title: 'A post' }),
-    entry({
-      kind: 'guides',
-      slug: 'connect-claude-code-to-github-projects-mcp',
-      title: 'Connect Claude Code',
-      description: 'Set up the MCP server.',
-    }),
-    entry({ kind: 'features', slug: 'mcp-server', title: 'The MCP server' }),
-    entry(),
-    entry({ kind: 'pages', slug: 'pricing', title: 'Pricing' }),
-  ]
-  const text = buildLlmsTxt(PAGES, entries)
-
-  it('gives every collection index and home a markdown twin', () => {
+  it('gives home and the hub a markdown twin', () => {
     const twins = buildMarkdownTwins([])
     for (const path of ['/', '/resources']) {
       expect(twins[path]).toBe(PAGE_TWINS[path])
@@ -246,8 +186,8 @@ describe('the agent layer (#954)', () => {
   })
 
   it('points an HTML page at its markdown copy with a Link value', () => {
-    expect(markdownAlternateLink('/guides/triage')).toBe(
-      '</guides/triage.md>; rel="alternate"; type="text/markdown"'
+    expect(markdownAlternateLink('/blog/triage')).toBe(
+      '</blog/triage.md>; rel="alternate"; type="text/markdown"'
     )
     expect(markdownAlternateLink('/')).toBe(
       '</index.md>; rel="alternate"; type="text/markdown"'

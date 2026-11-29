@@ -81,7 +81,6 @@ if (sitemapXml === null) {
 }
 
 const entries = getAllEntries({
-  root: path.join(ROOT, 'content'),
   articles: path.join(ROOT, 'articles'),
 })
 const kindOf = new Map([
