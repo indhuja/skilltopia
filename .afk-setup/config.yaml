@@ -50,7 +50,9 @@ worktreeSetup:
   # mid-integration on this epic's first attempt.
   link: [node_modules]
   copy: []
-  run: []
+  # web/ lanes need node_modules; the pnpm store already holds every package.
+  run:
+    - PATH="$HOME/.nvm/versions/node/v22.23.4/bin:$PATH" pnpm --dir web install --offline --frozen-lockfile
 
 maxParallel: 5
 
