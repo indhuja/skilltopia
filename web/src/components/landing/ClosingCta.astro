@@ -1,0 +1,27 @@
+---
+import CtaGroup from "@/components/landing/CtaGroup.astro"
+import Display from "@/components/landing/Display.astro"
+import Dots from "@/components/landing/Dots.astro"
+import Lede from "@/components/landing/Lede.astro"
+import { ISSUES_URL, RELEASES_URL } from "@/lib/links"
+import { basePath as base } from "@/lib/site"
+---
+
+<section class="relative flex flex-col items-center gap-6 self-stretch p-3 lg:p-0">
+  <div class="border-hairline relative flex w-full max-w-6xl flex-col items-center overflow-clip rounded-[40px] border">
+    <Dots class="bottom-[34%] left-full h-[clamp(350px,40vw,380px)] sm:w-[150%] lg:w-[100%] w-[200%] max-w-none origin-top-left rotate-180 sm:bg-[length:100%] bg-[length:100%] bg-[position:0%_100%]" />
+    <Dots class="bottom-[-41px] left-[-1px] h-[clamp(160px,30vw,338px)] w-[168%] max-w-none bg-[length:60%] bg-[position:0%_20%]" />
+
+    <div class="relative flex w-full flex-col gap-11 px-[clamp(20px,12vw,160px)] pt-[clamp(80px,7vw,80px)] pb-10">
+      <div class="flex text-center w-full flex-col items-center justify-between gap-6">
+        <div class="m-auto flex max-w-full flex-col gap-3">
+          <Display>Still copying folders around?</Display>
+        </div>
+        <Lede class="w-full max-w-[701px]">Skilltopia is free, open source, and installs in under a minute. It's early — which means the thing that is broken this week will get fixed next week.</Lede>
+        <CtaGroup primaryLabel="Download from GitHub" primaryHref={RELEASES_URL} secondaryLabel="Report what's broken →" secondaryHref={ISSUES_URL} note="Free forever. No account needed." />
+      </div>
+    </div>
+
+    <img src={`${base}/design/app-shot.png`} alt="The Skilltopia Explore tab, showing the skill catalog with Install buttons and a provider sidebar" width="2078" height="1238" loading="lazy" class="relative sm:aspect-[804/480] aspect-420/600 h-auto w-[min(100%,960px)] object-left shrink-0 object-cover sm:object-top" />
+  </div>
+</section>

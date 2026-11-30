@@ -1,0 +1,107 @@
+---
+/**
+ * Fixed bottom-right "Also try <app> for Mac" pill for the first sibling app,
+ * harvested from Mico's landing (9448c3c, itself ported from Shareling's). It
+ * rises in between 20% and 30% of page scroll, then flies into that app's
+ * footer card (`CoduoSiblings`) as it scrolls in; Reduce Motion makes it on/off.
+ * Starts hidden inline so the prerendered HTML never flashes it.
+ */
+import { siblings } from "@/lib/coduo-apps"
+import { basePath as base } from "@/lib/site"
+
+const app = siblings[0]
+---
+
+{app && <div class="also-try" aria-hidden="true" inert style="opacity:0;transform:translate3d(0,200px,0)" data-target={app.id}>
+  <a href={app.href} target="_blank" rel="noopener noreferrer" aria-label={`Also try ${app.name} for Mac`}>
+    <img src={`${base}/${app.icon}`} alt="" width="160" height="160" />
+    <span class="text"><span class="kicker">Also try</span><span class="name">{app.name} for Mac</span></span>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+</div>}
+
+<script is:inline>
+  (() => {
+    const el = document.querySelector(".also-try")
+    if (!el) return
+    const RISE_START = 0.2, RISE_END = 0.3, SINK_SPAN = 0.05
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)")
+    // The footer card for the same app: the badge flies into it as it scrolls in. Reduce Motion
+    // (or no card) falls back to sinking over the last SINK_SPAN instead.
+    const target = document.querySelector(`[data-sibling="${el.dataset.target}"]`)
+    const clamp = (v) => Math.min(1, Math.max(0, v))
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const scrollable = document.documentElement.scrollHeight - innerHeight
+      const frac = scrollable > 0 ? scrollY / scrollable : 0
+      const rise = clamp((frac - RISE_START) / (RISE_END - RISE_START))
+      let p, cardOpacity = 1
+      if (target && !reduce.matches) {
+        // Travel into the card while it scrolls in: 0 when its top meets the viewport bottom,
+        // 1 once it sits fully in view.
+        const card = target.getBoundingClientRect()
+        const q = clamp((innerHeight - card.top) / (card.height + 96))
+        el.style.transform = "none"
+        const rest = el.getBoundingClientRect()
+        const s = 1 + (card.height / rest.height - 1) * q
+        el.style.transformOrigin = "0 0"
+        el.style.transform = `translate3d(${(card.left - rest.left) * q}px, ${(card.top - rest.top) * q + (1 - rise) * (rest.height + 64)}px, 0) scale(${s})`
+        const fade = clamp((q - 0.85) / 0.15)
+        el.style.opacity = String(Math.min(1, rise * 2) * (1 - fade))
+        cardOpacity = target && q > 0 ? fade : 1
+        p = Math.min(rise, 1 - fade)
+      } else {
+        // Rises between RISE_START and RISE_END; sinks over the last SINK_SPAN while the card fades in.
+        const sink = clamp((1 - frac) / SINK_SPAN)
+        p = Math.min(rise, sink)
+        if (reduce.matches) p = p > 0.5 ? 1 : 0
+        el.style.transform = `translate3d(0, ${(1 - p) * (el.offsetHeight + 64)}px, 0)`
+        el.style.opacity = String(Math.min(1, p * 2))
+        if (rise > 0) cardOpacity = 1 - sink
+      }
+      if (target) target.style.opacity = String(cardOpacity)
+      const active = p > 0.5
+      el.setAttribute("aria-hidden", String(!active))
+      el.inert = !active
+    }
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
+    update()
+    addEventListener("scroll", schedule, { passive: true })
+    addEventListener("resize", schedule)
+  })()
+</script>
+
+<style>
+  .also-try { position: fixed; right: 16px; bottom: 16px; z-index: 40; will-change: transform; }
+  a {
+    position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 72px;
+    border: 1px solid rgb(255 255 255 / .12); border-radius: 999px;
+    /* #2c2c2e: the dark glass pill that reads on a dark ground. */
+    background: rgb(44 44 46 / .8); color: #fff; text-decoration: none;
+    box-shadow: 0 8px 30px rgb(0 0 0 / .5); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    transition: transform .2s cubic-bezier(.25, .46, .45, .94);
+  }
+  a:hover { transform: translateY(-2px); }
+  a:active { transform: scale(.98); }
+  img {
+    position: absolute; top: -12px; left: 6px; width: 60px; height: 60px;
+    transform: rotate(-10deg); filter: drop-shadow(0 6px 12px rgb(0 0 0 / .6));
+    transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+  }
+  a:hover img { transform: translateY(-6px) scale(1.05) rotate(0); }
+  .text { display: flex; flex-direction: column; line-height: 1.25; }
+  .kicker { font-size: 10px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: rgb(255 255 255 / .5); }
+  .name { font-size: 14px; font-weight: 500; }
+  .arrow { color: rgb(255 255 255 / .5); transition: color .16s ease; }
+  a:hover .arrow { color: #fff; }
+  @media (min-width: 640px) {
+    .also-try { right: 24px; bottom: 24px; }
+    a { gap: 16px; padding: 12px 20px 12px 96px; }
+    img { top: -20px; left: 8px; width: 80px; height: 80px; }
+    .name { font-size: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a, img { transition: none; }
+  }
+</style>

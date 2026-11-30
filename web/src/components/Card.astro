@@ -1,0 +1,42 @@
+---
+/**
+ * The landing page's pricing card, extracted: the squircle glass panel the
+ * account cards reuse. It owns the surface only (radius, fill, shadow,
+ * padding); callers lay out what goes inside. `danger` adds the red outline
+ * the delete card wears. Scoped CSS, so it holds the same on the landing
+ * (hand-written CSS) and the account pages (Tailwind).
+ */
+interface Props {
+  class?: string
+  danger?: boolean
+  [attr: string]: unknown
+}
+const { class: className, danger = false, ...attrs } = Astro.props
+---
+
+<div data-squircle class:list={["card", { danger }, className]} {...attrs}><slot /></div>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    border-radius: 32px;
+    corner-shape: squircle;
+    background: rgb(236 236 234 / 0.07) linear-gradient(rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02) 45%, transparent);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.1),
+      0 0 0 0.5px rgb(0 0 0 / 0.5),
+      0 1px 2px rgb(0 0 0 / 0.22),
+      0 16px 36px -10px rgb(0 0 0 / 0.3),
+      0 32px 64px -24px rgb(0 0 0 / 0.38);
+  }
+  .card.danger {
+    border: 1px solid rgb(239 68 68 / 0.45);
+  }
+  @media (max-width: 899px) {
+    .card {
+      padding: 28px 24px;
+    }
+  }
+</style>

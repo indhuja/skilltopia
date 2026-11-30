@@ -1,0 +1,43 @@
+---
+/**
+ * "Missing a feature?" card pointing at the product's Gitback board, harvested
+ * from Mico's landing (9448c3c, itself ported from Shareling's). Only the pill
+ * is a link. Sits above the footer.
+ */
+import { buttonVariants } from "@/components/ui/button"
+import { GITBACK_BOARD } from "@/lib/coduo-apps"
+import { SITE_NAME } from "@/lib/seo/routes"
+import { basePath as base } from "@/lib/site"
+---
+
+<div class="feature-request">
+  <img src={`${base}/gitback-icon.png`} alt="Gitback logo" width="96" height="96" />
+  <div class="copy">
+    <h3>Missing a feature on {SITE_NAME}?</h3>
+    <p>Send us your idea, so we can prioritize and build it based on our roadmap.</p>
+  </div>
+  <a class={buttonVariants({ size: "lg" })} href={GITBACK_BOARD} target="_blank" rel="noopener noreferrer">Suggest a new feature</a>
+</div>
+
+<style>
+  .feature-request {
+    position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+    width: fit-content; max-width: min(896px, 100%); margin-top: 64px; padding: 96px 24px 24px;
+    border: 1px solid #ffffff47; border-radius: 24px; background: rgb(255 255 255 / .05);
+  }
+  img {
+    position: absolute; top: -20px; left: 16px; width: 96px; height: 96px;
+    transform: rotate(-6deg); transition: transform .3s cubic-bezier(.25, .46, .45, .94);
+  }
+  .feature-request:hover img { transform: rotate(0); }
+  .copy { display: flex; flex-direction: column; gap: 4px; }
+  h3 { font-size: 17px; font-weight: 600; line-height: 1.35; }
+  p { font-size: 13.5px; line-height: 1.4; color: #a1a1a1; text-wrap: balance; }
+  a { flex: none; }
+
+  /* Wide enough: the pill row, icon bleeding out on the left. */
+  @media (min-width: 768px) {
+    .feature-request { flex-direction: row; align-items: center; gap: 32px; padding: 24px 24px 24px 144px; border-radius: 999px; }
+    img { top: auto; bottom: 12px; left: 24px; }
+  }
+</style>

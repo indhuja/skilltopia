@@ -1,0 +1,31 @@
+---
+/** A narrow, readable column under the journal header: title, last-updated date, body. */
+import BlogHeader from "@/components/landing/BlogHeader.astro"
+import SiteFooter from "@/components/landing/SiteFooter.astro"
+import SiteLayout from "@/layouts/SiteLayout.astro"
+import { pageMetadata } from "@/lib/seo/metadata"
+import type { PagePath } from "@/lib/seo/routes"
+
+interface Props {
+  title: string
+  updated: string
+  page: PagePath
+}
+const { title, updated, page } = Astro.props
+---
+
+<SiteLayout metadata={pageMetadata(page)}>
+  <div class="min-h-dvh bg-black text-ink">
+    <BlogHeader />
+    <main class="mx-auto flex w-full max-w-3xl flex-col gap-8 px-6 pb-20 pt-16 font-sans">
+      <div>
+        <h1 class="font-display text-4xl tracking-[-0.03em] text-ink sm:text-5xl">{title}</h1>
+        <p class="mt-2 text-xs text-subtle">Last updated {updated}</p>
+      </div>
+      <div class="flex flex-col gap-5 text-base leading-relaxed text-ink/75 [&_a]:text-teal [&_a]:underline [&_a]:underline-offset-2 [&_h2]:mt-4 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-ink [&_li]:mt-1.5 [&_strong]:font-medium [&_strong]:text-ink [&_ul]:list-disc [&_ul]:pl-5">
+        <slot />
+      </div>
+    </main>
+    <div class="mx-auto w-full max-w-7xl px-6 pb-4 md:px-16"><SiteFooter /></div>
+  </div>
+</SiteLayout>

@@ -1,0 +1,26 @@
+---
+import SkillCard from "@/components/landing/SkillCard.astro"
+import { skillRows } from "@/lib/skills-data"
+
+// Every row shares one duration (and so one speed); the offsets only shift each
+// row's starting phase, so the rows don't slide as a single rigid block.
+const rowPhaseOffsets = ["0s", "-12s", "-27s"]
+---
+
+<section class="relative flex flex-col gap-6 self-stretch overflow-hidden py-20 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+  {
+    skillRows.map((row, rowIndex) => (
+      <div style={`animation-delay:${rowPhaseOffsets[rowIndex]}`} class:list={["flex w-max text-xs leading-4 hover:[animation-play-state:paused]", rowIndex % 2 === 1 ? "animate-marquee-reverse" : "animate-marquee"]}>
+        {[0, 1].map((copy) => (
+          <div class="flex" aria-hidden={copy === 1 ? "true" : undefined}>
+            {row.map((skill) => (
+              <div class="mr-6 w-[300px] shrink-0">
+                <SkillCard {...skill} />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    ))
+  }
+</section>

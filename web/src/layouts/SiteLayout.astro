@@ -1,0 +1,29 @@
+---
+/** The shell for public, indexable pages: the landing, the hub and every content page. */
+import "@/styles/global.css"
+import Analytics from "@/components/Analytics.astro"
+import Seo from "@/components/seo/Seo.astro"
+import type { Metadata } from "@/lib/seo/metadata"
+import { basePath as base } from "@/lib/site"
+
+interface Props {
+  /** `pageMetadata(path)`, `articleMetadata(entry)` or `resourcesMetadata()` from the SEO kit. */
+  metadata: Metadata
+  jsonLd?: unknown[]
+}
+const { metadata, jsonLd } = Astro.props
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href={`${base}/favicon.ico`} sizes="any" />
+    <Seo metadata={metadata} jsonLd={jsonLd} />
+    <Analytics />
+  </head>
+  <body class="bg-black text-primary relative mx-auto min-h-dvh antialiased" style={`--dots:url(${base}/design/dots.png)`}>
+    <slot />
+  </body>
+</html>

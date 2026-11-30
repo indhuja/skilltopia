@@ -1,0 +1,39 @@
+---
+/** `/blog`: the Journal list, every post newest first. */
+import BlogHeader from "@/components/landing/BlogHeader.astro"
+import SiteFooter from "@/components/landing/SiteFooter.astro"
+import EntryList from "@/components/seo/EntryList.astro"
+import SiteLayout from "@/layouts/SiteLayout.astro"
+import { getArticles } from "@/lib/articles"
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld"
+import { pageMetadata } from "@/lib/seo/metadata"
+
+export const prerender = true
+
+const posts = getArticles()
+---
+
+<SiteLayout metadata={pageMetadata("/blog")} jsonLd={[breadcrumbJsonLd("/blog")]}>
+  <div class="min-h-dvh bg-black text-ink">
+    <BlogHeader />
+
+    <main class="mx-auto flex w-full max-w-7xl flex-col px-6 pb-20 pt-16 md:px-16 md:pt-24 font-sans">
+      <section class="relative overflow-hidden">
+        <div aria-hidden="true" class="absolute -right-24 -top-40 size-[28rem] rounded-full border border-teal/20"></div>
+        <div aria-hidden="true" class="absolute -bottom-60 left-1/3 size-[32rem] rounded-full border border-teal/10"></div>
+        <div class="relative max-w-4xl">
+          <h1 class="max-w-4xl font-display text-5xl leading-[0.98] tracking-[-0.035em] text-ink sm:text-6xl lg:text-8xl">Useful notes for building with agents.</h1>
+          <p class="mt-7 max-w-2xl text-base leading-7 text-subtle md:text-lg md:leading-8">Field notes on finding better skills, keeping them close to the work, and making every agent feel a little more like your own.</p>
+        </div>
+      </section>
+
+      <section class="pt-16" aria-label="Latest articles">
+        <EntryList entries={posts} name="Posts" />
+      </section>
+    </main>
+
+    <div class="mx-auto w-full max-w-7xl px-6 pb-4 md:px-16">
+      <SiteFooter />
+    </div>
+  </div>
+</SiteLayout>
