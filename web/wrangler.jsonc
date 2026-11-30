@@ -5,6 +5,12 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
+  // Serves its own path on www.coduo.co once the www record is proxied on
+  // Cloudflare; these beat the coduo-website Worker's www.coduo.co/* route.
+  "routes": [
+    { "pattern": "www.coduo.co/skilltopia", "zone_name": "coduo.co" },
+    { "pattern": "www.coduo.co/skilltopia/*", "zone_name": "coduo.co" }
+  ],
   // drop-trailing-slash: coduo.co (Vercel) strips trailing slashes, so the
   // default auto-trailing-slash (adds one) loops /skilltopia <-> /skilltopia/.
   "assets": { "directory": "./dist", "binding": "ASSETS", "html_handling": "drop-trailing-slash" }
