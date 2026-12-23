@@ -1,4 +1,6 @@
 ---
+import SiteImage from "@/components/SiteImage.astro"
+import { APP_ICON } from "@/images/app-icon"
 import { basePath as base } from "@/lib/site"
 
 interface Props {
@@ -18,7 +20,7 @@ const arrow = { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", strok
       )
     }
     <a href={base} class="group flex items-center gap-3" aria-label="Skilltopia home">
-      <img src={`${base}/logos/skilltopia-logo.png`} alt="" aria-hidden="true" width="800" height="800" class="size-9 opacity-95 transition-opacity group-hover:opacity-100" />
+      <SiteImage image={APP_ICON} alt="" aria-hidden="true" width={36} firstScreen class="size-9 opacity-95 transition-opacity group-hover:opacity-100" />
       <span class="font-display text-xl text-ink">Skilltopia <span class="text-secondary">/ Blog</span></span>
     </a>
   </div>

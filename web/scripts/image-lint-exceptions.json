@@ -1,0 +1,8 @@
+[
+  {
+    "name": "dots-texture",
+    "rule": "loaded-early",
+    "image": "/skilltopia/_astro/dots.*.png",
+    "reason": "A 9 KB texture that CSS clips to text, blends and shows on hover, so it cannot be a lazy <img>. Every use shares one cached file, and pages that only declare the --dots variable never download it."
+  }
+]

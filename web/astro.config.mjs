@@ -5,6 +5,8 @@ import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 
+import { siteImages } from "./src/images/site-images-plugin.mjs";
+
 // Served at coduo.co/skilltopia through the coduo.co rewrite (prefix kept).
 // `site` + `base` are the product's site URL: src/lib/site.ts builds every
 // absolute URL from them, never from the request host.
@@ -15,12 +17,12 @@ export default defineConfig({
   output: "static",
   // Share images (satori + resvg) and the content loader (node:fs) prerender
   // under Node at build; nothing native reaches the Worker.
-  adapter: cloudflare({ prerenderEnvironment: "node" }),
+  adapter: cloudflare({ prerenderEnvironment: "node", imageService: "compile" }),
   integrations: [react()],
   // No Astro sessions: without this the adapter adds a SESSION KV binding that deploy would provision.
   session: false,
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), siteImages()],
     // In dev the workerd `ssr` environment pre-bundles every route's deps,
     // share-image routes included, and rolldown cannot load resvg's native
     // .node binary (UNLOADABLE_DEPENDENCY, dev server never starts). The

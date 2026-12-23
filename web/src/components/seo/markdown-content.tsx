@@ -2,6 +2,7 @@ import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
 import type { ArticleHeading } from '../../lib/articles'
+import { ContentImage } from '../ContentImage'
 
 function createComponents(headings: ArticleHeading[]): Components {
   let headingIndex = 0
@@ -132,14 +133,7 @@ function createComponents(headings: ArticleHeading[]): Components {
       </td>
     ),
     img: ({ src, alt, title }) => (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={src ?? ''}
-        alt={alt ?? ''}
-        title={title}
-        loading="lazy"
-        className="my-8 h-auto w-full rounded-lg border border-hairline/70"
-      />
+      <ContentImage src={src} alt={alt} title={title} />
     ),
   }
 }

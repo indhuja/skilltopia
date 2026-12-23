@@ -16,9 +16,9 @@ const content = [
   '```',
 ].join('\n')
 
-function render() {
+function render(markdown = content) {
   return renderToStaticMarkup(
-    <MarkdownContent content={content} headings={[]} />
+    <MarkdownContent content={markdown} headings={[]} />
   )
 }
 
@@ -39,5 +39,17 @@ describe('MarkdownContent (#863)', () => {
   it('keeps internal links in the same tab', () => {
     const html = render()
     expect(html).toMatch(/<a href="\/docs\/getting-started" class="/)
+  })
+
+  it('fails the build when an image file is not in public/', () => {
+    expect(() => render('![A](/images/gone.png)')).toThrow(
+      'No image for "/images/gone.png"'
+    )
+  })
+
+  it('leaves a remote image where it is', () => {
+    expect(render('![A](https://example.com/a.png)')).toContain(
+      'src="https://example.com/a.png"'
+    )
   })
 })

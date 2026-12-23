@@ -4,14 +4,15 @@
  * from Mico's landing (9448c3c, itself ported from Shareling's). Only the pill
  * is a link. Sits above the footer.
  */
+import gitbackIcon from "@/assets/gitback-icon.png?image"
+import SiteImage from "@/components/SiteImage.astro"
 import { buttonVariants } from "@/components/ui/button"
 import { GITBACK_BOARD } from "@/lib/coduo-apps"
 import { SITE_NAME } from "@/lib/seo/routes"
-import { basePath as base } from "@/lib/site"
 ---
 
 <div class="feature-request">
-  <img src={`${base}/gitback-icon.png`} alt="Gitback logo" width="96" height="96" />
+  <SiteImage image={gitbackIcon} alt="Gitback logo" width={96} />
   <div class="copy">
     <h3>Missing a feature on {SITE_NAME}?</h3>
     <p>Send us your idea, so we can prioritize and build it based on our roadmap.</p>

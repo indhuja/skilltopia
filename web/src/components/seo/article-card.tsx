@@ -1,7 +1,7 @@
+import dots from '@/assets/dots.png?url'
 import Link from '@/lib/seo/link'
 
 import type { Entry } from '../../lib/content'
-import { BASE_PATH } from '../../lib/seo/routes'
 
 const CARD_VISUALS = [
   { background: '#123b36', accent: '#02b09d' },
@@ -50,7 +50,7 @@ export function ArticleCard({
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-cover bg-center opacity-20 mix-blend-screen transition-transform duration-500 group-hover:scale-105"
-          style={{ backgroundImage: `url(${BASE_PATH}/design/dots.png)` }}
+          style={{ backgroundImage: `url(${dots})` }}
         />
         <div
           aria-hidden="true"

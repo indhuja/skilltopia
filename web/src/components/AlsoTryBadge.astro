@@ -6,15 +6,15 @@
  * footer card (`CoduoSiblings`) as it scrolls in; Reduce Motion makes it on/off.
  * Starts hidden inline so the prerendered HTML never flashes it.
  */
+import SiteImage from "@/components/SiteImage.astro"
 import { siblings } from "@/lib/coduo-apps"
-import { basePath as base } from "@/lib/site"
 
 const app = siblings[0]
 ---
 
 {app && <div class="also-try" aria-hidden="true" inert style="opacity:0;transform:translate3d(0,200px,0)" data-target={app.id}>
   <a href={app.href} target="_blank" rel="noopener noreferrer" aria-label={`Also try ${app.name} for Mac`}>
-    <img src={`${base}/${app.icon}`} alt="" width="160" height="160" />
+    <SiteImage image={app.icon} alt="" width={80} />
     <span class="text"><span class="kicker">Also try</span><span class="name">{app.name} for Mac</span></span>
     <span class="arrow" aria-hidden="true">↗</span>
   </a>

@@ -4,8 +4,8 @@
  * Mico's landing (9448c3c). `AlsoTryBadge` flies into the first card via
  * `data-sibling`.
  */
+import SiteImage from "@/components/SiteImage.astro"
 import { siblings } from "@/lib/coduo-apps"
-import { basePath as base } from "@/lib/site"
 ---
 
 <div class="siblings">
@@ -13,7 +13,7 @@ import { basePath as base } from "@/lib/site"
   <div class="cards">
     {siblings.map((app) => (
       <a class="sibling" href={app.href} target="_blank" rel="noopener noreferrer" data-sibling={app.id}>
-        <img src={`${base}/${app.icon}`} alt="" width="40" height="40" />
+        <SiteImage image={app.icon} alt="" width={40} />
         <span><b>{app.label}</b><small>{app.blurb}</small></span>
       </a>
     ))}
