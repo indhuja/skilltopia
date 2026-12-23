@@ -1,10 +1,11 @@
 ---
+import appShot from "@/assets/landing/app-shot.png?image"
 import CtaGroup from "@/components/landing/CtaGroup.astro"
 import Display from "@/components/landing/Display.astro"
 import Dots from "@/components/landing/Dots.astro"
 import Lede from "@/components/landing/Lede.astro"
+import SiteImage from "@/components/SiteImage.astro"
 import { ISSUES_URL, RELEASES_URL } from "@/lib/links"
-import { basePath as base } from "@/lib/site"
 ---
 
 <section class="relative flex flex-col items-center gap-6 self-stretch p-3 lg:p-0">
@@ -22,6 +23,6 @@ import { basePath as base } from "@/lib/site"
       </div>
     </div>
 
-    <img src={`${base}/design/app-shot.png`} alt="The Skilltopia Explore tab, showing the skill catalog with Install buttons and a provider sidebar" width="2078" height="1238" loading="lazy" class="relative sm:aspect-[804/480] aspect-420/600 h-auto w-[min(100%,960px)] object-left shrink-0 object-cover sm:object-top" />
+    <SiteImage image={appShot} alt="The Skilltopia Explore tab, showing the skill catalog with Install buttons and a provider sidebar" sizes="(max-width: 639px) 240vw, (max-width: 960px) 100vw, 960px" class="relative sm:aspect-[804/480] aspect-420/600 h-auto w-[min(100%,960px)] object-left shrink-0 object-cover sm:object-top" />
   </div>
 </section>

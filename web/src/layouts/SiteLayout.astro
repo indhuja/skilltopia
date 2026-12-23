@@ -1,6 +1,7 @@
 ---
 /** The shell for public, indexable pages: the landing, the hub and every content page. */
 import "@/styles/global.css"
+import dots from "@/assets/dots.png?url"
 import Analytics from "@/components/Analytics.astro"
 import Seo from "@/components/seo/Seo.astro"
 import type { Metadata } from "@/lib/seo/metadata"
@@ -23,7 +24,7 @@ const { metadata, jsonLd } = Astro.props
     <Seo metadata={metadata} jsonLd={jsonLd} />
     <Analytics />
   </head>
-  <body class="bg-black text-primary relative mx-auto min-h-dvh antialiased" style={`--dots:url(${base}/design/dots.png)`}>
+  <body class="bg-black text-primary relative mx-auto min-h-dvh antialiased" style={`--dots:url(${dots})`}>
     <slot />
   </body>
 </html>

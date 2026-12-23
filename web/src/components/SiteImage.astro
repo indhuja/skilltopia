@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types"
+
+import { imageAttributes, type ShownSize, type SiteImageFile } from "@/images/site-image"
+
+type Props = ShownSize & {
+  image: SiteImageFile
+  alt: string
+  firstScreen?: boolean
+  style?: string
+} & Omit<HTMLAttributes<"img">, "src" | "srcset" | "sizes" | "width" | "height" | "alt" | "loading" | "fetchpriority" | "decoding" | "style">
+
+const { image, alt, width, sizes, firstScreen, style, ...rest } = Astro.props
+const shown = width === undefined ? { sizes: sizes as string } : { width }
+const { blur, ...attributes } = imageAttributes(image, { ...shown, firstScreen })
+const styles = [blur && `background: ${blur}`, style].filter(Boolean).join("; ")
+---
+
+<img {...rest} {...attributes} alt={alt} style={styles || undefined} />

@@ -1,9 +1,13 @@
 ---
+import discover from "@/assets/landing/00.png?image"
+import install from "@/assets/landing/01.png?image"
+import sync from "@/assets/landing/02.png?image"
+import project from "@/assets/landing/03.png?image"
 import Display from "@/components/landing/Display.astro"
 import DisplaySm from "@/components/landing/DisplaySm.astro"
 import Dots from "@/components/landing/Dots.astro"
 import Lede from "@/components/landing/Lede.astro"
-import { basePath as base } from "@/lib/site"
+import SiteImage from "@/components/SiteImage.astro"
 
 const HEADING = {
   title: "One place for all your agent skills",
@@ -13,25 +17,25 @@ const HEADING = {
 
 const FEATURES = [
   {
-    image: "00.png",
+    image: discover,
     title: "Discover from a live catalog",
     description:
       "Search thousands of skills from skills.sh and a few other sources. Sort by Trending, Hot, or Top. The catalog refreshes itself daily.",
   },
   {
-    image: "01.png",
+    image: install,
     title: "Quick & easy skill installations",
     description:
       "Install a skill universally or to specific provider. All in just a few clicks. No terminals to install skills anymore. Uninstalling a skill is also 2 clicks away.",
   },
   {
-    image: "02.png",
+    image: sync,
     title: "Cross-agent synchronization",
     description:
       "Starting a new agent? Send skills you've already installed to it in a few clicks. Agents share one copy on disk, so an update reaches all of them at once.",
   },
   {
-    image: "03.png",
+    image: project,
     title: "Installed skills per project",
     description:
       "Starting a new project? Install just the skills it needs into the repo itself. They travel with the project, stay out of your global set, and commit like any other file.",
@@ -49,7 +53,7 @@ const FEATURES = [
     {
       FEATURES.map(({ image, title, description }) => (
         <div class="group border-hairline flex min-w-0 flex-col overflow-clip rounded-[40px] border isolate">
-          <img src={`${base}/design/${image}`} alt="" width="1000" height="1000" loading="lazy" sizes="(min-width: 1024px) 640px, (min-width: 768px) 896px, 100vw" class="bg-media opacity-90 group-hover:brightness-150 group-hover:opacity-100 transition-opacity aspect-square h-auto w-full object-cover" />
+          <SiteImage image={image} alt="" sizes="(min-width: 1024px) 500px, (min-width: 768px) 896px, 100vw" class="bg-media opacity-90 group-hover:brightness-150 group-hover:opacity-100 transition-opacity aspect-square h-auto w-full object-cover" />
           <div class="bg-caption text-balance relative flex min-h-55 shrink-0 flex-col gap-8 md:px-16 px-6 pb-20 pt-12 text-center">
             <Dots class="-bottom-24 left-1/2 h-60 w-224 max-w-full -translate-x-1/2 sm:bg-length:200% bg-length:250% sm:bg-[position:100%_0%] lg:bg-position:[100%_50%] bg-[position:100%_0%]" />
             <DisplaySm>{title}</DisplaySm>
