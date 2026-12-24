@@ -119,6 +119,11 @@ for (const agent of AI_AGENTS) {
 }
 
 {
+  const response = await get(`${site}?utm_source=seo-live`)
+  if (response.status !== 200) fail('/?utm_source=seo-live', `${response.status} (want 200)`)
+}
+
+{
   const started = performance.now()
   const response = await get(site)
   const ttfb = Math.round(performance.now() - started)
